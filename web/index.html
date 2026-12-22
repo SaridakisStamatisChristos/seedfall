@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seedfall</title>
+<meta name="description" content="Type a word and watch the 1,200-year history it holds. Change one thing and see what never happened.">
+<meta property="og:title" content="Seedfall">
+<meta property="og:description" content="Type a word and watch the 1,200-year history it holds. Change one thing and see what never happened.">
+<meta property="og:image" content="https://saridakisstamatischristos.github.io/seedfall/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f4e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101a21" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <form id="seed-form">
+    <label for="seed">The history of</label>
+    <input id="seed" name="seed" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+    <button type="submit" id="go" hidden>Begin</button>
+  </form>
+  <nav aria-label="World">
+    <button id="another">Another world</button>
+    <button id="open-rules">Rules</button>
+    <button id="open-share">Share</button>
+    <button id="night" aria-label="Switch between day and night chart" title="Day or night chart"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a8 8 0 1 0 0 16z"/><circle cx="10" cy="10" r="7.4"/></svg></button>
+  </nav>
+</header>
+
+<main>
+  <section id="stage" aria-label="Map">
+    <div id="view-a" class="view"></div>
+    <div id="view-b" class="view" hidden></div>
+    <div id="wipe" hidden role="slider" tabindex="0" aria-label="Divide between the two histories" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div>
+    <p id="tag-a" class="tag" hidden></p>
+    <p id="tag-b" class="tag" hidden></p>
+    <p id="caption"></p>
+    <div id="zoom" role="group" aria-label="Zoom">
+      <button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button>
+    </div>
+    <div id="wait" role="status"><p id="wait-text">Raising the land…</p><i id="wait-bar"></i></div>
+  </section>
+
+  <aside>
+    <section id="card" hidden aria-label="Realm"></section>
+    <section id="book" aria-label="Chronicle">
+      <div class="book-head">
+        <h2 id="book-title">Chronicle</h2>
+        <label class="switch"><input type="checkbox" id="all"> Small events too</label>
+      </div>
+      <ol id="log"></ol>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  <div id="controls">
+    <button id="play" aria-label="Play"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-play" d="M5 2.5v15l12.5-7.5z"/><path class="i-pause" d="M4 3h4.5v14H4zM11.5 3H16v14h-4.5z"/></svg></button>
+    <p id="now"><small>Year</small> <output id="year">0</output></p>
+    <p id="people"></p>
+    <label class="speed">Pace
+      <select id="speed"><option value="4">Slow</option><option value="11" selected>Steady</option><option value="32">Fast</option></select>
+    </label>
+    <span class="gap"></span>
+    <div id="fork-actions" hidden>
+      <label class="speed">View
+        <select id="layout"><option value="wipe">Divide</option><option value="split">Side by side</option></select>
+      </label>
+      <button id="keep">Keep the new history</button>
+      <button id="drop">Go back</button>
+    </div>
+    <button id="open-fork" class="mark">Change history here</button>
+  </div>
+  <div id="line">
+    <canvas id="streams" aria-hidden="true"></canvas>
+    <i id="head"></i>
+    <input id="scrub" type="range" min="0" max="1200" value="0" aria-label="Year">
+  </div>
+</footer>
+
+<dialog id="rules" aria-labelledby="rules-title">
+  <form method="dialog">
+    <h2 id="rules-title">Rules of this world</h2>
+    <p>These hold from the first year. The same word under different rules is a different world.</p>
+    <div id="rule-list"></div>
+    <menu>
+      <button type="button" id="rules-reset">Reset to ordinary</button>
+      <button value="cancel">Cancel</button>
+      <button value="ok" class="mark">Make this world</button>
+    </menu>
+  </form>
+</dialog>
+
+<dialog id="fork" aria-labelledby="fork-title">
+  <form method="dialog">
+    <h2 id="fork-title">Change history</h2>
+    <p>Everything before this year stays exactly as it was. You will see both histories, side by side, and how far apart they drift.</p>
+    <div id="fork-list"></div>
+    <div id="fork-level"></div>
+    <menu>
+      <button value="cancel">Cancel</button>
+      <button value="ok" class="mark">Change it</button>
+    </menu>
+  </form>
+</dialog>
+
+<dialog id="share" aria-labelledby="share-title">
+  <form method="dialog">
+    <h2 id="share-title">Share this world</h2>
+    <p>The link holds the whole history. Anyone who opens it sees exactly what you see.</p>
+    <input id="link" readonly aria-label="Link">
+    <label class="switch"><input type="checkbox" id="link-year"> <span>Open at year <b id="link-year-n"></b></span></label>
+    <menu>
+      <button type="button" id="poster">Save as poster</button>
+      <button type="button" id="copy" class="mark">Copy link</button>
+      <button value="cancel">Close</button>
+    </menu>
+  </form>
+</dialog>
+<noscript><p class="fatal">Seedfall simulates its worlds in your browser, so it needs JavaScript.</p></noscript>
+</body>
+</html>

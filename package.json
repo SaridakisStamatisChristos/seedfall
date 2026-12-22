@@ -1,0 +1,15 @@
+{
+  "name": "seedfall-web-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bash scripts/build-web.sh",
+    "start": "node scripts/serve.mjs",
+    "parity": "node tests/wasm-parity.mjs",
+    "e2e": "node --test tests/browser.test.mjs"
+  },
+  "devDependencies": {
+    "binaryen": "^132.0.0",
+    "playwright-core": "^1.50.0"
+  }
+}
