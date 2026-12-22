@@ -98,7 +98,6 @@ async function open(next, { at = null, keepA = false } = {}) {
   if (location.hash.slice(1).replace(/&y=\d+/, '') !== link) history.pushState(null, '', `#${link}`);
   pause();
   $('seed').value = q.s ?? '';
-  $('go').hidden = true;
   document.title = `${q.s ?? 'Seedfall'} – Seedfall`;
   $('wait').className = keepA ? 'done' : '';
   $('wait').style.setProperty('--done', 0);
@@ -567,7 +566,6 @@ function shareLink() {
 
 function bind() {
   bindStage();
-  $('seed').addEventListener('input', () => ($('go').hidden = slug($('seed').value) === (q.s ?? '')));
   $('seed').addEventListener('focus', () => $('seed').select());
   $('seed-form').addEventListener('submit', (e) => {
     e.preventDefault();

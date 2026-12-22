@@ -36,15 +36,16 @@ button.mark:hover { filter: brightness(1.1); }
 button:disabled { opacity: .5; cursor: default; }
 :focus-visible { outline: 2.5px solid var(--mark); outline-offset: 2px; }
 
-header { display: flex; align-items: end; justify-content: space-between; gap: 16px; padding: 10px 16px 10px; border-bottom: 1px solid var(--rule); }
-#seed-form { display: flex; align-items: baseline; gap: 10px; min-width: 0; flex: 1; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 16px 10px; border-bottom: 1px solid var(--rule); }
+#seed-form { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
 #seed-form label { color: var(--soft); white-space: nowrap; }
 #seed {
-  width: 100%; max-width: 15em; min-width: 0; padding: 0 0 1px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none;
-  font-size: 30px; line-height: 1.1; font-weight: 750; font-stretch: 88%; letter-spacing: -.01em; text-overflow: ellipsis;
+  width: 100%; max-width: 15em; min-width: 0; height: 44px; padding: 0 12px; border: 1.5px solid var(--soft); border-radius: 4px; background: var(--raised);
+  font-size: 26px; line-height: 1.1; font-weight: 750; font-stretch: 88%; letter-spacing: -.01em; text-overflow: ellipsis;
 }
-#seed:hover { border-bottom-color: var(--rule); }
-#seed:focus { outline: 0; border-bottom-color: var(--mark); }
+#seed:hover { border-color: var(--ink); }
+#seed:focus { outline: 0; border-color: var(--mark); box-shadow: 0 0 0 1px var(--mark); }
+#go { height: 44px; padding: 0 18px; }
 nav { display: flex; gap: 6px; }
 #night { width: 38px; padding: 0; display: grid; place-items: center; }
 #night svg { width: 18px; fill: currentColor; } #night circle { fill: none; stroke: currentColor; stroke-width: 1.6; }
@@ -153,7 +154,7 @@ menu { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padd
   body { display: flex; flex-direction: column; min-height: 100dvh; }
   main { display: contents; }
   header { flex-wrap: wrap; gap: 8px; padding: 10px 14px; order: 0; }
-  #seed-form { flex: 1 0 100%; flex-wrap: wrap; gap: 0 10px; }
+  #seed-form { flex: 1 0 100%; flex-wrap: wrap; gap: 5px 8px; }
   #seed-form label { width: 100%; font-size: 14px; line-height: 1.2; }
   #seed { flex: 1; max-width: none; }
   nav { width: 100%; } nav button { flex: 1; padding: 0 8px; } #night { flex: 0 0 42px; }

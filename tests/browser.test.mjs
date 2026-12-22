@@ -67,7 +67,7 @@ test('typing a word makes its world, and Back returns', async () => {
   await ready(page);
   const one = (await state(page)).hash;
   await page.fill('#seed', '  Two, Words! ');
-  await page.press('#seed', 'Enter');
+  await page.click('#go');
   await page.waitForFunction((h) => window.seedfall.state.ready && window.seedfall.state.hash !== h, one);
   assert.match(page.url(), /s=two-words$/);
   await page.goBack();
