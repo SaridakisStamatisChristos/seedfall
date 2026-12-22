@@ -1,0 +1,18 @@
+[workspace]
+members = ["engine", "cli"]
+resolver = "2"
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/SaridakisStamatisChristos/seedfall"
+rust-version = "1.82"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+# A silent wrap would be a silent fork of history, so overflow traps everywhere.
+overflow-checks = true
